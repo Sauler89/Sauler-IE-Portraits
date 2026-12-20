@@ -1,4 +1,4 @@
--- Sauler-IE-portraits v0.1.0-beta7-test
+-- Sauler-IE-portraits v0.1.1
 -- Curated single-component portrait registration.
 
 table.insert(portraits, {'SIPF001', 2})

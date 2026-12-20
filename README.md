@@ -1,5 +1,7 @@
 # Sauler IE Portraits
 
+**Version 0.1.1** · [Changelog](CHANGELOG.md)
+
 A curated portrait collection for **Baldur's Gate: Enhanced Edition**, **Baldur's Gate II: Enhanced Edition**, **Enhanced Edition Trilogy (EET)**, and **Icewind Dale: Enhanced Edition**.
 
 The mod installs everything through **one WeiDU component**.
