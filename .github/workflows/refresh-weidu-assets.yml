@@ -1,0 +1,35 @@
+name: Refresh WeiDU package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-weidu-assets.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.event.before == 'b2180af7a14fb9576c7f23487af93d2685ea6199' && github.repository == 'Sauler89/Sauler-IE-Portraits'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b2180af7a14fb9576c7f23487af93d2685ea6199
+          persist-credentials: false
+      - run: |
+          git archive --format=zip -o Sauler-IE-Portraits-v0.1.0.zip HEAD -- Sauler-IE-portraits setup-Sauler-IE-portraits.exe
+          unzip -tq Sauler-IE-Portraits-v0.1.0.zip
+          sha256sum Sauler-IE-Portraits-v0.1.0.zip > Sauler-IE-Portraits-v0.1.0.sha256
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Sauler89/Sauler-IE-Portraits
+        run: |
+          set -euo pipefail
+          mkdir previous verified
+          gh release download v0.1.0 -D previous -p 'Sauler-IE-Portraits-v0.1.0.zip'
+          unzip -tq previous/Sauler-IE-Portraits-v0.1.0.zip
+          if ! gh release upload v0.1.0 Sauler-IE-Portraits-v0.1.0.zip --clobber; then
+            gh release upload v0.1.0 previous/* --clobber
+            exit 1
+          fi
+          gh release download v0.1.0 -D verified -p 'Sauler-IE-Portraits-v0.1.0.*'
+          cmp verified/Sauler-IE-Portraits-v0.1.0.zip Sauler-IE-Portraits-v0.1.0.zip
+          sha256sum verified/*.zip
