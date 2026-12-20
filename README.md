@@ -21,11 +21,11 @@ A few examples from the portrait sets included in **Sauler IE Portraits**.
 
 ### Icewind Dale II
 
-![Icewind Dale II portrait examples](docs/screenshots/iwd2-examples.png)
+![Icewind Dale II portrait examples](Sauler-IE-portraits/docs/screenshots/iwd2-examples.png)
 
 ### Garion's Portrait Pack
 
-![Garion's Portrait Pack examples](docs/screenshots/garion-examples.png)
+![Garion's Portrait Pack examples](Sauler-IE-portraits/docs/screenshots/garion-examples.png)
 
 
 ## Portrait behavior
@@ -65,4 +65,4 @@ Copy the `Sauler-IE-portraits` folder and `setup-Sauler-IE-portraits.exe` into t
 
 The collection includes portraits and adaptations originating from Ineth's portrait projects and Garion's Portrait Pack, together with original Icewind Dale / Icewind Dale II artwork and other credited source artists.
 
-See [CREDITS.md](CREDITS.md) for full attribution, permissions, and source links. The complete old-to-new resource mapping is available in [docs/portrait-map.csv](docs/portrait-map.csv).
+See [CREDITS.md](Sauler-IE-portraits/CREDITS.md) for full attribution, permissions, and source links. The complete old-to-new resource mapping is available in [docs/portrait-map.csv](Sauler-IE-portraits/docs/portrait-map.csv).
