@@ -1,6 +1,6 @@
 BACKUP ~Sauler-IE-portraits/backup~
 AUTHOR ~Sauler89 / community project~
-VERSION ~v0.1.1~
+VERSION ~v0.1.2~
 
 README ~Sauler-IE-portraits/README.md~
 
@@ -14,3 +14,9 @@ ACTION_IF GAME_IS ~iwdee~ BEGIN
   COPY ~Sauler-IE-portraits/data/vanilla_zoomed~ ~override~
 END
 INCLUDE ~Sauler-IE-portraits/data/register_all.tpa~
+
+BEGIN @1010
+DESIGNATED 10
+REQUIRE_COMPONENT ~Sauler-IE-portraits.tp2~ 0 @1011
+REQUIRE_PREDICATE (RESOURCE_CONTAINS ~UI.MENU~ ~rgGetGameEnginePortraits~) @1012
+INCLUDE ~Sauler-IE-portraits/data/grid_thumbnails.tpa~

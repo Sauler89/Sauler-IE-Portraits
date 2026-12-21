@@ -1,8 +1,8 @@
 # Sauler IE Portraits — Credits, sources, and rights
 
-**Sauler IE Portraits** is a curated WeiDU integration of portrait collections created and published by other people. The current single-component build contains **372 selected custom portraits** plus **59 IWDEE vanilla sidebar replacements**.
+**Sauler IE Portraits** is a curated WeiDU integration of portrait collections created and published by other people. The base component contains **372 selected custom portraits** plus **59 IWDEE vanilla sidebar replacements**.
 
-Custom resrefs were renamed for technical cleanliness only; artwork ownership and attribution are unchanged. docs/portrait-map.csv maps every selected new resref back to its previous resource and source collection. Older provenance documents may refer to the previous multi-component organization; the current installer uses a single component.
+Custom resrefs were renamed for technical cleanliness only; artwork ownership and attribution are unchanged. docs/portrait-map.csv maps every selected new resref back to its previous resource and source collection. Older provenance documents may refer to the previous multi-component organization; component 0 installs the collection. Component 10 uses reduced copies of the same large portraits, with the same credits and permissions.
 
 Sauler IE Portraits is a standalone WeiDU integration of portrait collections created and published by other people. The integration project does not claim ownership of the portrait artwork, characters, games, source images, or the original artists' edits and crops.
 

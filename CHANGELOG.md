@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-21)
+
+- Add optional component 10 for the Infinity UI++ v1.41 character creation grid. It uses 372 dedicated thumbnails to reduce the load while scrolling and switching genders.
+- Keep the existing collection, portrait registrations, vanilla UI path and all original BMP files unchanged.
+- Check the grid layout and resource names before installing. Uninstalling component 10 restores the previous grid independently of the portrait collection.
+
 ## 0.1.1 (2026-12-20)
 
 - Place the WeiDU installer next to the `Sauler-IE-portraits` folder. Extract both directly into the game directory containing `chitin.key`.

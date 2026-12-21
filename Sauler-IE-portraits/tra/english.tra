@@ -1,2 +1,10 @@
 @1000 = ~This mod requires Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, EET, or Icewind Dale: Enhanced Edition.~
 @1002 = ~Infinity UI++ was detected, but the expected portrait-list anchor for the current game was not found in UI.MENU. Install this mod after a supported Infinity UI++ version.~
+@1010 = ~Infinity UI++ - Lightweight character creation thumbnails~
+@1011 = ~Install the Sauler IE Portraits collection (component 0) first.~
+@1012 = ~Requires Infinity UI++. The standard portrait picker does not need this component.~
+@1013 = ~The Infinity UI++ portrait grid differs from the supported layout or has already been patched. Leaving the original grid in place.~
+@1014 = ~Missing or invalid thumbnail for %sip_base%. Check the Sauler IE Portraits installation files.~
+@1015 = ~%sip_base%T.bmp is already in use. The thumbnail component will not overwrite it.~
+@1016 = ~Expected 372 large portrait files in Sauler IE Portraits. Check the installation files.~
+@1017 = ~The Infinity UI++ list is missing the expected portrait registrations. Reinstall component 0 after Infinity UI++.~

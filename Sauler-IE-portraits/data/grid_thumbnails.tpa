@@ -1,0 +1,88 @@
+// Build the lookup from the bundled L files, never from other mods' resources.
+// Only the character creation grid should see T names. Keep the lists intact.
+OUTER_SPRINT sip_dir ~Sauler-IE-portraits/data~
+OUTER_SPRINT sip_map ~~
+OUTER_SET sip_count = 0
+ACTION_BASH_FOR ~%sip_dir%/portraits~ ~^SIP[MF][0-9][0-9][0-9]L\.bmp$~ BEGIN
+  OUTER_SNPRINT 7 sip_base ~%BASH_FOR_FILE%~
+  ACTION_TO_UPPER sip_base
+  ACTION_IF NOT FILE_EXISTS ~%sip_dir%/thumbnails/%sip_base%T.bmp~ BEGIN
+    FAIL @1014
+  END
+  ACTION_IF FILE_EXISTS_IN_GAME ~%sip_base%T.bmp~ BEGIN
+    FAIL @1015
+  END
+  OUTER_SPRINT sip_map ~%sip_map%
+    %sip_base%L = '%sip_base%T',~
+  OUTER_SET sip_count += 1
+END
+ACTION_IF sip_count != 372 BEGIN
+  FAIL @1016
+END
+
+COPY_EXISTING ~UI.MENU~ ~override~
+  // Limit substitutions to the active CHARGEN_GENDER menu. v1.41 also
+  // contains an inactive copy of a grid cell in an unrelated comment.
+  COUNT_REGEXP_INSTANCES CASE_SENSITIVE ~{'SIP[MF][0-9][0-9][0-9]', [12]},~ sip_registered
+  PATCH_IF sip_registered != sip_count BEGIN
+    PATCH_FAIL @1017
+  END
+  SPRINT sip_start ~name 'CHARGEN_GENDER'~
+  SPRINT sip_end ~function rgGetPortraitList(gender)~
+  SET sip_pos = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%sip_start%~)
+  SET sip_stop = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%sip_end%~)
+  PATCH_IF sip_pos < 0 OR sip_stop <= sip_pos
+      OR sip_pos != RINDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%sip_start%~)
+      OR sip_stop != RINDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%sip_end%~)
+      OR (INDEX_BUFFER (EXACT_MATCH ~sipGridThumbnail~) >= 0) BEGIN
+    PATCH_FAIL @1013
+  END
+
+  READ_ASCII sip_pos sip_menu (sip_stop - sip_pos)
+  INNER_PATCH_SAVE sip_patched ~%sip_menu%~ BEGIN
+    PATCH_FOR_EACH sip_gender IN Male Female BEGIN
+      FOR (col = 0; col < 10; ++col) BEGIN
+        SPRINT sip_row ~rowNumber~
+        PATCH_IF col > 0 BEGIN
+          SPRINT sip_row ~rowNumber+%col%~
+        END
+        SPRINT sip_expr ~rg%sip_gender%PortraitList[%sip_row%]~
+        SPRINT sip_label ~label { area 4 4 82 126 enabled "rgIsNthNumber(rowNumber,10)" bitmap lua~
+        SPRINT sip_cell ~%sip_label% "%sip_expr%"~
+        SET sip_first = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%sip_cell%~)
+        PATCH_IF sip_first < 0 OR sip_first != RINDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%sip_cell%~) BEGIN
+          PATCH_FAIL @1013
+        END
+        REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%sip_cell%~ ~%sip_label% "sipGridThumbnail(%sip_expr%)"~
+      END
+    END
+  END
+
+  // The next block is Lua. Keep the lookup private to its helper.
+  SPRINT sip_patched ~%sip_patched%do
+  local thumbnails = {%sip_map%
+  }
+  function sipGridThumbnail(name)
+    if type(name) == 'string' then
+      return thumbnails[string.upper(name)] or name
+    end
+    return name
+  end
+end
+
+~
+  DELETE_BYTES sip_pos (sip_stop - sip_pos)
+  INSERT_BYTES sip_pos (STRING_LENGTH ~%sip_patched%~)
+  WRITE_ASCIIE sip_pos ~%sip_patched%~
+BUT_ONLY
+
+ACTION_BASH_FOR ~%sip_dir%/portraits~ ~^SIP[MF][0-9][0-9][0-9]L\.bmp$~ BEGIN
+  OUTER_SNPRINT 7 sip_base ~%BASH_FOR_FILE%~
+  ACTION_TO_UPPER sip_base
+  COPY ~%sip_dir%/thumbnails/%sip_base%T.bmp~ ~override~
+    PATCH_IF SOURCE_SIZE != 31302 OR (SHORT_AT 0) != 0x4d42
+        OR (LONG_AT 10) != 54 OR (LONG_AT 18) != 82 OR (LONG_AT 22) != 126
+        OR (SHORT_AT 28) != 24 OR (LONG_AT 30) != 0 BEGIN
+      PATCH_FAIL @1014
+    END
+END

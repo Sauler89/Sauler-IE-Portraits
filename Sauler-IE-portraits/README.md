@@ -1,10 +1,10 @@
 # Sauler IE Portraits
 
-**Version 0.1.1** · [Changelog](CHANGELOG.md)
+**Version 0.1.2** · [Changelog](CHANGELOG.md)
 
 A curated portrait collection for **Baldur's Gate: Enhanced Edition**, **Baldur's Gate II: Enhanced Edition**, **Enhanced Edition Trilogy (EET)**, and **Icewind Dale: Enhanced Edition**.
 
-The mod installs everything through **one WeiDU component**.
+Component **0** installs the collection. Optional component **10** adds lightweight thumbnails to the Infinity UI++ character creation grid.
 
 ## Included portraits
 
@@ -34,7 +34,7 @@ A few examples from the portrait sets included in **Sauler IE Portraits**.
 
 Male and female portraits remain separated correctly in the character portrait selector.
 
-Each custom portrait has two variants:
+Each custom portrait has two full game resources:
 
 - **L** — large, non-zoomed portrait used in character creation and the Character Record
 - **M** — zoomed portrait used in the in-game party sidebar
@@ -62,6 +62,14 @@ The custom portrait collection installs on all supported games. The 59 vanilla s
 ## Installation
 
 Copy the `Sauler-IE-portraits` folder and `setup-Sauler-IE-portraits.exe` into the game directory beside `chitin.key`, then run the installer.
+
+### Optional Infinity UI++ thumbnails
+
+Install Infinity UI++ first, then component **0**, then **10** (Lightweight character creation thumbnails). The grid patch targets the layout in [Infinity UI++ v1.41](https://github.com/Renegade0/InfinityUI/releases/tag/v1.41). Vanilla UI users only need component **0**.
+
+Component **10** uses 82 × 126 copies of the large portraits in the selection grid to reduce the amount of image data loaded when scrolling and switching genders. The selected preview, saved portrait names, record screen and party sidebar keep using the originals. The patch leaves other portrait packs alone. It aims to prevent black thumbnails, which still need confirmation in a live game.
+
+**Upgrading from 0.1.1** — Close the game and merge the new mod files into the existing folder, keeping its `backup` directory. If component 0 is already installed after Infinity UI++, leave it installed and add only component 10. To restore the original grid, uninstall component 10 alone.
 
 ## Credits
 
